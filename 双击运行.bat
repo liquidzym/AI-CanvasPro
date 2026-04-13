@@ -87,7 +87,7 @@ goto :download_ffmpeg
 
 :download_ffmpeg
 echo [*] 正在下载 FFMPEG...
-curl -L --fail --retry 3 --retry-delay 2 -o "%FFMPEG_ARCHIVE%" "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
+curl -L --fail --retry 3 --retry-delay 2 -o "%FFMPEG_ARCHIVE%" "https://modelscope.cn/models/q502892879/aicanvaspro/resolve/master/ffmpeg-8.1-essentials_build.zip"
 if errorlevel 1 (
     echo [×] FFMPEG 下载失败，网络连接被中断
     if exist "%FFMPEG_ARCHIVE%" del /f /q "%FFMPEG_ARCHIVE%" >nul 2>nul
