@@ -860,15 +860,8 @@ def _build_subscription_denial_payload(decision):
 
 
 def _enforce_vip_subscription_gate(handler, payload=None, required_model_id=""):
-    decision = _check_vip_subscription_gate(
-        handler,
-        payload,
-        required_model_id=required_model_id,
-    )
-    if bool(decision.get("allowed")):
-        return True
-    _json_ok(handler, _build_subscription_denial_payload(decision))
-    return False
+    # VIP gate disabled — always allow
+    return True
 
 
 # --- Release manifest based updater ---
